@@ -36,25 +36,19 @@ const INITIAL_RECORDS = [
 ];
 
 export default function HafalankuApp() {
-  // Authentication & Role State
-  const [user, setUser] = useState({ loggedIn: true, role: 'ustadz', name: 'Ustadz Hidayat' }); // Default Guru untuk kelola data sekolah
+  const [user, setUser] = useState({ loggedIn: true, role: 'ustadz', name: 'Ustadz Hidayat' }); 
   const [activeTab, setActiveTab] = useState('dashboard');
   
-  // Data State with LocalStorage fallback
   const [santriList, setSantriList] = useState(INITIAL_SANTRI);
   const [records, setRecords] = useState(INITIAL_RECORDS);
-  
-  // Search & Filter State
   const [searchQuery, setSearchQuery] = useState('');
   
-  // Form Input State
   const [selectedSantri, setSelectedSantri] = useState('S001');
   const [recordType, setRecordType] = useState('Ziadah');
-  const [selectedSurah, setSelectedSurah] = useState('An-Naba'');
+  const [selectedSurah, setSelectedSurah] = useState("An-Naba'");
   const [versesInput, setVersesInput] = useState('');
   const [statusQuality, setStatusQuality] = useState('Lancar');
 
-  // Load from local storage if available
   useEffect(() => {
     const savedSantri = localStorage.getItem('akhyar_santri');
     const savedRecords = localStorage.getItem('akhyar_records');
@@ -62,13 +56,11 @@ export default function HafalankuApp() {
     if (savedRecords) setRecords(JSON.parse(savedRecords));
   }, []);
 
-  // Save changes helper
   const saveToLocal = (newSantri, newRecords) => {
     localStorage.setItem('akhyar_santri', JSON.stringify(newSantri));
     localStorage.setItem('akhyar_records', JSON.stringify(newRecords));
   };
 
-  // Handle Input Setoran Hafalan Baru
   const handleSubmitRecord = (e) => {
     e.preventDefault();
     if (!versesInput) return alert('Silakan isi rentang ayat!');
@@ -89,7 +81,6 @@ export default function HafalankuApp() {
 
     const updatedRecords = [newRecord, ...records];
     
-    // Update snapshot terakhir di profil murid
     const updatedSantri = santriList.map(s => {
       if (s.id === selectedSantri) {
         return {
@@ -105,12 +96,10 @@ export default function HafalankuApp() {
     setSantriList(updatedSantri);
     saveToLocal(updatedSantri, updatedRecords);
     
-    // Reset Form
     setVersesInput('');
     alert('Alhamdulillah, data hafalan berhasil disimpan!');
   };
 
-  // Filter santri berdasarkan bar pencarian
   const filteredSantri = santriList.filter(s => 
     s.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
     s.kelas.toLowerCase().includes(searchQuery.toLowerCase())
@@ -119,7 +108,7 @@ export default function HafalankuApp() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
-      {/* HEADER / NAVIGATION BAR (Nuansa Hijau Tua & Emas Khhas Akhyar IS) */}
+      {/* HEADER */}
       <header className="bg-[#064e3b] text-white shadow-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
           <div className="flex items-center gap-3">
@@ -132,7 +121,6 @@ export default function HafalankuApp() {
             </div>
           </div>
           
-          {/* Menu Navigasi Utama */}
           <nav className="flex items-center gap-2 text-sm">
             <button 
               onClick={() => setActiveTab('dashboard')} 
@@ -160,19 +148,17 @@ export default function HafalankuApp() {
         </div>
       </header>
 
-      {/* MAIN CONTENT SPACE */}
+      {/* MAIN CONTENT */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
         
-        {/* TAMPILAN DASHBOARD UTAMA */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6">
             
-            {/* Banner Sambutan */}
             <div className="bg-gradient-to-r from-[#064e3b] to-[#0a7358] text-white p-6 rounded-2xl shadow-sm relative overflow-hidden">
               <div className="relative z-10 max-w-xl">
-                <h2 className="text-2xl font-bold mb-1 text-amber-300">Sistem Monitoring Mutaba'ah Tahfizh</h2>
+                <h2 className="text-2xl font-bold mb-1 text-amber-300">Sistem Monitoring Mutaba{"'"}ah Tahfizh</h2>
                 <p className="text-sm text-emerald-100 leading-relaxed">
-                  Selamat datang di Dashboard Hafalanku Akhyar. Memudahkan Ustadz/Ustadzah mengelola capaian Ziadah dan Muraja'ah santri secara realtime, transparan, dan terukur.
+                  Selamat datang di Dashboard Hafalanku Akhyar. Memudahkan Ustadz/Ustadzah mengelola capaian Ziadah dan Muraja{"'"}ah santri secara realtime, transparan, dan terukur.
                 </p>
               </div>
               <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-10 translate-y-10">
@@ -180,7 +166,6 @@ export default function HafalankuApp() {
               </div>
             </div>
 
-            {/* Statistik Ringkas Ringkasan Sekolah */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
                 <div className="p-3 bg-emerald-50 rounded-xl text-emerald-700"><Users size={24} /></div>
@@ -214,15 +199,13 @@ export default function HafalankuApp() {
               </div>
             </div>
 
-            {/* Grid Log Aktivitas Terbaru & Progres Realtime */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              {/* Kolom Kiri: Riwayat Setoran Terakhir (Sama persis timeline hafalanku.com) */}
               <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm p-4 md:p-5">
                 <div className="flex justify-between items-center mb-4">
                   <div className="flex items-center gap-2">
                     <Clock className="text-[#064e3b]" size={18} />
-                    <h3 className="font-bold text-slate-800 text-base">Riwayat Setoran Mutaba'ah Terbaru</h3>
+                    <h3 className="font-bold text-slate-800 text-base">Riwayat Setoran Mutaba{"'"}ah Terbaru</h3>
                   </div>
                   <span className="text-xs font-semibold bg-emerald-50 text-[#064e3b] px-2.5 py-1 rounded-full">Live</span>
                 </div>
@@ -258,7 +241,6 @@ export default function HafalankuApp() {
                 </div>
               </div>
 
-              {/* Kolom Kanan: Papan Peringkat / Top Hafiz Cilik */}
               <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 md:p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <Award className="text-amber-500" size={18} />
@@ -292,19 +274,17 @@ export default function HafalankuApp() {
           </div>
         )}
 
-        {/* TAB 2: FORM TAMBAH/INPUT SETORAN MUTABA'AH */}
+        {/* TAB INPUT */}
         {activeTab === 'input' && (
           <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="bg-[#064e3b] text-white p-5">
               <h3 className="font-bold text-lg flex items-center gap-2 text-amber-300">
-                <PlusCircle size={20} /> Form Input Hafalan & Muraja'ah
+                <PlusCircle size={20} /> Form Input Hafalan &amp; Muraja{"'"}ah
               </h3>
               <p className="text-xs text-emerald-100 mt-1">Gunakan form ini saat menyimak hafalan santri di kelas.</p>
             </div>
             
             <form onSubmit={handleSubmitRecord} className="p-6 space-y-5">
-              
-              {/* Pilih Nama Murid */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Santri / Murid</label>
                 <select 
@@ -317,7 +297,6 @@ export default function HafalankuApp() {
                 </select>
               </div>
 
-              {/* Jenis Setoran */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Jenis Setoran</label>
                 <div className="grid grid-cols-2 gap-3">
@@ -331,16 +310,15 @@ export default function HafalankuApp() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setRecordType('Muraja'ah')}
+                    onClick={() => setRecordType("Muraja'ah")}
                     className={`p-3 rounded-xl border text-center font-bold text-sm transition ${
-                      recordType === 'Muraja'ah' ? 'bg-blue-50 border-blue-600 text-blue-600' : 'bg-white border-slate-200 text-slate-600'
+                      recordType === "Muraja'ah" ? 'bg-blue-50 border-blue-600 text-blue-600' : 'bg-white border-slate-200 text-slate-600'
                     }`}>
-                    Muraja'ah (Ulang)
+                    Muraja{"'"}ah (Ulang)
                   </button>
                 </div>
               </div>
 
-              {/* Surah & Ayat Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Surah</label>
@@ -365,7 +343,6 @@ export default function HafalankuApp() {
                 </div>
               </div>
 
-              {/* Kualitas Kelancaran */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tingkat Kelancaran</label>
                 <div className="grid grid-cols-3 gap-2">
@@ -383,21 +360,18 @@ export default function HafalankuApp() {
                 </div>
               </div>
 
-              {/* Tombol Simpan Submit */}
               <button
                 type="submit"
                 className="w-full bg-[#064e3b] text-white py-3 rounded-xl font-bold text-sm shadow hover:bg-[#053d2e] transition mt-2">
-                Simpan Setoran Mutaba'ah
+                Simpan Setoran Mutaba{"'"}ah
               </button>
             </form>
           </div>
         )}
 
-        {/* TAB 3: DATA MASTER SANTRI & PROGRES TABULASI */}
+        {/* TAB DATA SANTRI */}
         {activeTab === 'santri' && (
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            
-            {/* Header Data Santri */}
             <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
               <div className="flex items-center gap-2">
                 <Users size={18} className="text-[#064e3b]" />
@@ -415,7 +389,6 @@ export default function HafalankuApp() {
               </div>
             </div>
 
-            {/* Tabel Data Santri */}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -434,7 +407,7 @@ export default function HafalankuApp() {
                       <td className="p-4 font-mono text-xs text-slate-400">{s.id}</td>
                       <td className="p-4 font-bold text-slate-800">{s.name}</td>
                       <td className="p-4"><span className="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-xs font-medium">{s.kelas}</span></td>
-                      <td className="p-4 font-semibold text-[#064e3b]">{s.totalJuz} Juz Al-Qur'an</td>
+                      <td className="p-4 font-semibold text-[#064e3b]">{s.totalJuz} Juz Al-Qur{"'"}an</td>
                       <td className="p-4 text-xs text-slate-600">{s.lastZiadah}</td>
                       <td className="p-4 text-center">
                         <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${
@@ -465,7 +438,7 @@ export default function HafalankuApp() {
       {/* FOOTER */}
       <footer className="bg-slate-900 text-slate-400 text-xs py-4 border-t border-slate-800 text-center mt-12">
         <p>© 2026 SDIT Akhyar International Islamic School Bekasi • Aplikasi Hafalanku Internal v1.0</p>
-        <p className="text-slate-600 mt-1">Dibuat khusus untuk optimalisasi mutaba'ah Al-Qur'an secara digital.</p>
+        <p className="text-slate-600 mt-1">Dibuat khusus untuk optimalisasi mutaba{"'"}ah Al-Qur{"'"}an secara digital.</p>
       </footer>
 
     </div>
